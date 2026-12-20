@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Unit tests
+        run: python -W error -m unittest discover -s tests -t . -v
+      - name: Install and run the command
+        run: |
+          pip install .
+          handoff-watchdog --version
+      - name: A clean trace exits 0
+        run: handoff-watchdog examples/clean.jsonl
+      - name: A ping-pong trace exits 1
+        run: |
+          set +e
+          handoff-watchdog examples/ping_pong.jsonl
+          [ $? -eq 1 ] || { echo "expected exit 1"; exit 1; }
+      - name: A deadlocked trace exits 1
+        run: |
+          set +e
+          handoff-watchdog examples/deadlock.jsonl
+          [ $? -eq 1 ] || { echo "expected exit 1"; exit 1; }
+      - name: A missing file exits 2
+        run: |
+          set +e
+          handoff-watchdog examples/nope.jsonl
+          [ $? -eq 2 ] || { echo "expected exit 2"; exit 1; }
