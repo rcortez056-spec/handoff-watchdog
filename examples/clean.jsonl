@@ -1,0 +1,6 @@
+{"type": "handoff", "task": "t-100", "from": "planner", "to": "coder", "message": "Write the parser for the invoice CSV."}
+{"type": "handoff", "task": "t-100", "from": "coder", "to": "reviewer", "message": "Parser done, please review."}
+{"type": "handoff", "task": "t-100", "from": "reviewer", "to": "coder", "message": "Rename two functions."}
+{"type": "handoff", "task": "t-100", "from": "coder", "to": "reviewer", "message": "Renamed, please re-review."}
+{"type": "handoff", "task": "t-100", "from": "reviewer", "to": "planner", "message": "Approved."}
+{"type": "handoff", "task": "t-100", "from": "planner", "to": "deployer", "message": "Ship it."}

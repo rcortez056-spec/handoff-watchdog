@@ -1,0 +1,5 @@
+{"type": "handoff", "task": "t-300", "from": "planner", "to": "researcher", "message": "Find three sources."}
+{"type": "handoff", "task": "t-300", "from": "planner", "to": "writer", "message": "Draft the summary."}
+{"type": "wait", "task": "t-300", "agent": "researcher", "on": "writer"}
+{"type": "wait", "task": "t-300", "agent": "writer", "on": "researcher"}
+{"type": "wait", "task": "t-300", "agent": "planner", "on": "writer"}
